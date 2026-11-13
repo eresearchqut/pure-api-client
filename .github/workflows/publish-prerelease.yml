@@ -1,0 +1,51 @@
+name: publish-prerelease
+
+# Publishes a prerelease of the branch it is run on, for testing, e.g.
+# 1.0.0-my-branch.20260928014636 under the pre-my-branch dist tag. It never moves
+# `latest`, and it does not touch git tags or GitHub releases. Releases come from
+# `main` through the `build` workflow.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: publish-prerelease-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish-prerelease:
+    if: github.ref != 'refs/heads/main'
+    runs-on:
+      - self-hosted
+    permissions:
+      contents: read
+      packages: write
+    env:
+      NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24.x
+          cache: yarn
+          registry-url: https://npm.pkg.github.com
+          scope: "@eresearchqut"
+          always-auth: true
+      - run: corepack enable
+      - name: Install Dependencies
+        run: yarn install
+      - name: Build
+        run: yarn build
+      - name: Test
+        run: yarn test
+      # The branch name reaches the script through the environment, not `${{ }}`,
+      # because a branch name may legally contain `;` or `$`.
+      - name: Publish
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          slug=$(echo "$BRANCH" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+|-+$//g' | cut -c1-40 | sed -E 's/-+$//')
+          base=$(jq -r .version package.json | sed -E 's/-.*//')
+          version="$base-$slug.$(date -u +%Y%m%d%H%M%S)"
+          npm version "$version" --no-git-tag-version
+          npm publish --tag "pre-$slug"
+          echo "Published @eresearchqut/pure-api-client@$version under pre-$slug" >> "$GITHUB_STEP_SUMMARY"
