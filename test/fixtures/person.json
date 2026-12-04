@@ -1,0 +1,190 @@
+{
+  "pureId" : 63686798,
+  "externalId" : "20870065-23be-5d66-b6bb-7c6722e774b2",
+  "externalIdSource" : "synchronisedUnifiedPerson",
+  "externallyManaged" : true,
+  "uuid" : "ea94db71-745a-5477-9831-941f88b4c97b",
+  "name" : {
+    "firstName" : "Lead",
+    "lastName" : "Researcher"
+  },
+  "fte" : 0.0,
+  "info" : {
+    "createdBy" : "sync_user",
+    "createdDate" : "2020-07-17T01:06:30.131+1000",
+    "modifiedBy" : "sync_user",
+    "modifiedDate" : "2022-03-09T08:59:01.396+1000",
+    "portalUrl" : "https://portal.example.org/en/persons/ea94db71-745a-5477-9831-941f88b4c97b",
+    "prettyURLIdentifiers" : [ "lead-researcher" ]
+  },
+  "visibility" : {
+    "key" : "FREE",
+    "value" : {
+      "formatted" : false,
+      "text" : [ {
+        "locale" : "en_GB",
+        "value" : "Public - No restriction"
+      } ]
+    }
+  },
+  "nameVariants" : [ {
+    "pureId" : 63686799,
+    "externalId" : "knownasName",
+    "externalIdSource" : "synchronisedUnifiedPerson",
+    "externallyManaged" : true,
+    "name" : {
+      "firstName" : "Lead",
+      "lastName" : "Researcher"
+    },
+    "type" : {
+      "pureId" : 5072,
+      "uri" : "/dk/atira/pure/person/names/knownas",
+      "term" : {
+        "formatted" : false,
+        "text" : [ {
+          "locale" : "en_GB",
+          "value" : "Preferred name"
+        } ]
+      }
+    }
+  } ],
+  "titles" : [ {
+    "pureId" : 63686802,
+    "externalId" : "20870065-23be-5d66-b6bb-7c6722e774b2-title",
+    "externalIdSource" : "synchronisedUnifiedPerson",
+    "externallyManaged" : true,
+    "value" : {
+      "formatted" : false,
+      "text" : [ {
+        "locale" : "en_GB",
+        "value" : "Mr"
+      } ]
+    },
+    "type" : {
+      "pureId" : 5056,
+      "uri" : "/dk/atira/pure/person/titles/honorary",
+      "term" : {
+        "formatted" : false,
+        "text" : [ {
+          "locale" : "en_GB",
+          "value" : "Title"
+        } ]
+      }
+    }
+  } ],
+  "ids" : [ {
+    "pureId" : 63686801,
+    "externalId" : "00123456",
+    "externalIdSource" : "synchronisedUnifiedPerson",
+    "externallyManaged" : true,
+    "value" : {
+      "formatted" : false,
+      "value" : "00123456"
+    },
+    "type" : {
+      "pureId" : 5080,
+      "uri" : "/dk/atira/pure/person/personsources/employee",
+      "term" : {
+        "formatted" : false,
+        "text" : [ {
+          "locale" : "en_GB",
+          "value" : "Employee ID"
+        } ]
+      }
+    }
+  } ],
+  "staffOrganisationAssociations" : [ {
+    "pureId" : 68692564,
+    "externalId" : "00123456-0000000001-02",
+    "externalIdSource" : "synchronisedUnifiedPerson",
+    "externallyManaged" : true,
+    "person" : {
+      "uuid" : "ea94db71-745a-5477-9831-941f88b4c97b",
+      "link" : {
+        "ref" : "content",
+        "href" : "https://pure.example.org/ws/api/524/persons/ea94db71-745a-5477-9831-941f88b4c97b"
+      },
+      "externalId" : "20870065-23be-5d66-b6bb-7c6722e774b2",
+      "externalIdSource" : "synchronisedUnifiedPerson",
+      "externallyManaged" : true,
+      "name" : {
+        "formatted" : false,
+        "text" : [ {
+          "value" : "Lead Researcher"
+        } ]
+      }
+    },
+    "affiliationId" : "00123456",
+    "period" : {
+      "startDate" : "2020-11-02T12:00:00.000+1000"
+    },
+    "isPrimaryAssociation" : true,
+    "employmentType" : {
+      "pureId" : 253046,
+      "uri" : "/dk/atira/pure/person/employmenttypes/nonacademic",
+      "term" : {
+        "formatted" : false,
+        "text" : [ {
+          "locale" : "en_GB",
+          "value" : "Non Academic"
+        } ]
+      }
+    },
+    "organisationalUnit" : {
+      "uuid" : "80009528-b450-5901-ad5a-dd9742fae47d",
+      "link" : {
+        "ref" : "content",
+        "href" : "https://pure.example.org/ws/api/524/organisational-units/80009528-b450-5901-ad5a-dd9742fae47d"
+      },
+      "externalId" : "9000012",
+      "externalIdSource" : "importedOrganisation",
+      "name" : {
+        "formatted" : false,
+        "text" : [ {
+          "locale" : "en_GB",
+          "value" : "9000012 - Unit K"
+        } ]
+      },
+      "type" : {
+        "pureId" : 99694,
+        "uri" : "/dk/atira/pure/organisation/organisationtypes/organisation/area",
+        "term" : {
+          "formatted" : false,
+          "text" : [ {
+            "locale" : "en_GB",
+            "value" : "Area"
+          } ]
+        }
+      }
+    },
+    "contractType" : {
+      "pureId" : 10110641,
+      "uri" : "/dk/atira/pure/person/personcontracttype/oft",
+      "term" : {
+        "formatted" : false,
+        "text" : [ {
+          "locale" : "en_GB",
+          "value" : "Ongoing Full Time"
+        } ]
+      }
+    },
+    "staffType" : {
+      "pureId" : 5160,
+      "uri" : "/dk/atira/pure/person/personstafftype/nonacademic",
+      "term" : {
+        "formatted" : false,
+        "text" : [ {
+          "locale" : "en_GB",
+          "value" : "Non-academic"
+        } ]
+      }
+    },
+    "jobDescription" : {
+      "formatted" : false,
+      "text" : [ {
+        "locale" : "en_GB",
+        "value" : "Team Lead"
+      } ]
+    }
+  } ]
+}

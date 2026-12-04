@@ -1,0 +1,731 @@
+{
+  "count" : 311,
+  "pageInformation" : {
+    "offset" : 300,
+    "size" : 100
+  },
+  "items" : [ {
+    "externalId" : "9000001",
+    "name" : {
+      "formatted" : false,
+      "text" : [ {
+        "locale" : "en_GB",
+        "value" : "9000001 - Unit A"
+      } ]
+    },
+    "type" : {
+      "pureId" : 101992,
+      "uri" : "/dk/atira/pure/organisation/organisationtypes/organisation/division",
+      "term" : {
+        "formatted" : false,
+        "text" : [ {
+          "locale" : "en_GB",
+          "value" : "Division"
+        } ]
+      }
+    },
+    "visibility" : {
+      "key" : "FREE",
+      "value" : {
+        "formatted" : false,
+        "text" : [ {
+          "locale" : "en_GB",
+          "value" : "Public - No restriction"
+        } ]
+      }
+    },
+    "nameVariants" : [ {
+      "pureId" : 199401112,
+      "value" : {
+        "formatted" : false,
+        "text" : [ {
+          "locale" : "en_GB",
+          "value" : "Unit A"
+        } ]
+      },
+      "type" : {
+        "pureId" : 161,
+        "uri" : "/dk/atira/pure/organisation/namevariants/webname",
+        "term" : {
+          "formatted" : false,
+          "text" : [ {
+            "locale" : "en_GB",
+            "value" : "Web name"
+          } ]
+        }
+      }
+    } ]
+  }, {
+    "externalId" : "9000002",
+    "name" : {
+      "formatted" : false,
+      "text" : [ {
+        "locale" : "en_GB",
+        "value" : "9000002 - Unit B"
+      } ]
+    },
+    "type" : {
+      "pureId" : 101992,
+      "uri" : "/dk/atira/pure/organisation/organisationtypes/organisation/division",
+      "term" : {
+        "formatted" : false,
+        "text" : [ {
+          "locale" : "en_GB",
+          "value" : "Division"
+        } ]
+      }
+    },
+    "visibility" : {
+      "key" : "FREE",
+      "value" : {
+        "formatted" : false,
+        "text" : [ {
+          "locale" : "en_GB",
+          "value" : "Public - No restriction"
+        } ]
+      }
+    },
+    "nameVariants" : [ {
+      "pureId" : 199401170,
+      "value" : {
+        "formatted" : false,
+        "text" : [ {
+          "locale" : "en_GB",
+          "value" : "Unit B"
+        } ]
+      },
+      "type" : {
+        "pureId" : 161,
+        "uri" : "/dk/atira/pure/organisation/namevariants/webname",
+        "term" : {
+          "formatted" : false,
+          "text" : [ {
+            "locale" : "en_GB",
+            "value" : "Web name"
+          } ]
+        }
+      }
+    } ]
+  }, {
+    "externalId" : "9000003",
+    "name" : {
+      "formatted" : false,
+      "text" : [ {
+        "locale" : "en_GB",
+        "value" : "9000003 - Unit C"
+      } ]
+    },
+    "type" : {
+      "pureId" : 101992,
+      "uri" : "/dk/atira/pure/organisation/organisationtypes/organisation/division",
+      "term" : {
+        "formatted" : false,
+        "text" : [ {
+          "locale" : "en_GB",
+          "value" : "Division"
+        } ]
+      }
+    },
+    "visibility" : {
+      "key" : "FREE",
+      "value" : {
+        "formatted" : false,
+        "text" : [ {
+          "locale" : "en_GB",
+          "value" : "Public - No restriction"
+        } ]
+      }
+    },
+    "nameVariants" : [ {
+      "pureId" : 199401223,
+      "value" : {
+        "formatted" : false,
+        "text" : [ {
+          "locale" : "en_GB",
+          "value" : "Unit C"
+        } ]
+      },
+      "type" : {
+        "pureId" : 161,
+        "uri" : "/dk/atira/pure/organisation/namevariants/webname",
+        "term" : {
+          "formatted" : false,
+          "text" : [ {
+            "locale" : "en_GB",
+            "value" : "Web name"
+          } ]
+        }
+      }
+    } ]
+  }, {
+    "externalId" : "9000004",
+    "name" : {
+      "formatted" : false,
+      "text" : [ {
+        "locale" : "en_GB",
+        "value" : "9000004 - Unit B"
+      } ]
+    },
+    "type" : {
+      "pureId" : 101992,
+      "uri" : "/dk/atira/pure/organisation/organisationtypes/organisation/division",
+      "term" : {
+        "formatted" : false,
+        "text" : [ {
+          "locale" : "en_GB",
+          "value" : "Division"
+        } ]
+      }
+    },
+    "visibility" : {
+      "key" : "FREE",
+      "value" : {
+        "formatted" : false,
+        "text" : [ {
+          "locale" : "en_GB",
+          "value" : "Public - No restriction"
+        } ]
+      }
+    },
+    "nameVariants" : [ {
+      "pureId" : 199401353,
+      "value" : {
+        "formatted" : false,
+        "text" : [ {
+          "locale" : "en_GB",
+          "value" : "Progressoin"
+        } ]
+      },
+      "type" : {
+        "pureId" : 161,
+        "uri" : "/dk/atira/pure/organisation/namevariants/webname",
+        "term" : {
+          "formatted" : false,
+          "text" : [ {
+            "locale" : "en_GB",
+            "value" : "Web name"
+          } ]
+        }
+      }
+    } ]
+  }, {
+    "externalId" : "9000005",
+    "name" : {
+      "formatted" : false,
+      "text" : [ {
+        "locale" : "en_GB",
+        "value" : "9000005 - Unit D"
+      } ]
+    },
+    "type" : {
+      "pureId" : 101992,
+      "uri" : "/dk/atira/pure/organisation/organisationtypes/organisation/division",
+      "term" : {
+        "formatted" : false,
+        "text" : [ {
+          "locale" : "en_GB",
+          "value" : "Division"
+        } ]
+      }
+    },
+    "visibility" : {
+      "key" : "FREE",
+      "value" : {
+        "formatted" : false,
+        "text" : [ {
+          "locale" : "en_GB",
+          "value" : "Public - No restriction"
+        } ]
+      }
+    },
+    "nameVariants" : [ {
+      "pureId" : 199401451,
+      "value" : {
+        "formatted" : false,
+        "text" : [ {
+          "locale" : "en_GB",
+          "value" : "Unit D"
+        } ]
+      },
+      "type" : {
+        "pureId" : 161,
+        "uri" : "/dk/atira/pure/organisation/namevariants/webname",
+        "term" : {
+          "formatted" : false,
+          "text" : [ {
+            "locale" : "en_GB",
+            "value" : "Web name"
+          } ]
+        }
+      }
+    } ]
+  }, {
+    "externalId" : "9000006",
+    "name" : {
+      "formatted" : false,
+      "text" : [ {
+        "locale" : "en_GB",
+        "value" : "9000006 - Unit E"
+      } ]
+    },
+    "type" : {
+      "pureId" : 99694,
+      "uri" : "/dk/atira/pure/organisation/organisationtypes/organisation/area",
+      "term" : {
+        "formatted" : false,
+        "text" : [ {
+          "locale" : "en_GB",
+          "value" : "Area"
+        } ]
+      }
+    },
+    "visibility" : {
+      "key" : "FREE",
+      "value" : {
+        "formatted" : false,
+        "text" : [ {
+          "locale" : "en_GB",
+          "value" : "Public - No restriction"
+        } ]
+      }
+    },
+    "nameVariants" : [ {
+      "pureId" : 200629894,
+      "value" : {
+        "formatted" : false,
+        "text" : [ {
+          "locale" : "en_GB",
+          "value" : "Unit E"
+        } ]
+      },
+      "type" : {
+        "pureId" : 161,
+        "uri" : "/dk/atira/pure/organisation/namevariants/webname",
+        "term" : {
+          "formatted" : false,
+          "text" : [ {
+            "locale" : "en_GB",
+            "value" : "Web name"
+          } ]
+        }
+      }
+    } ],
+    "parents" : [ {
+      "uuid" : "60a040e3-7bed-5f15-a959-fba32784b5ca",
+      "link" : {
+        "ref" : "content",
+        "href" : "https://pure.example.org/ws/api/524/organisational-units/60a040e3-7bed-5f15-a959-fba32784b5ca"
+      },
+      "externalId" : "901",
+      "externalIdSource" : "importedOrganisation",
+      "name" : {
+        "formatted" : false,
+        "text" : [ {
+          "locale" : "en_GB",
+          "value" : "901 - Division One"
+        } ]
+      },
+      "type" : {
+        "pureId" : 101992,
+        "uri" : "/dk/atira/pure/organisation/organisationtypes/organisation/division",
+        "term" : {
+          "formatted" : false,
+          "text" : [ {
+            "locale" : "en_GB",
+            "value" : "Division"
+          } ]
+        }
+      }
+    } ]
+  }, {
+    "externalId" : "9000007",
+    "name" : {
+      "formatted" : false,
+      "text" : [ {
+        "locale" : "en_GB",
+        "value" : "9000007 - Unit F"
+      } ]
+    },
+    "type" : {
+      "pureId" : 99694,
+      "uri" : "/dk/atira/pure/organisation/organisationtypes/organisation/area",
+      "term" : {
+        "formatted" : false,
+        "text" : [ {
+          "locale" : "en_GB",
+          "value" : "Area"
+        } ]
+      }
+    },
+    "visibility" : {
+      "key" : "FREE",
+      "value" : {
+        "formatted" : false,
+        "text" : [ {
+          "locale" : "en_GB",
+          "value" : "Public - No restriction"
+        } ]
+      }
+    },
+    "nameVariants" : [ {
+      "pureId" : 200629978,
+      "value" : {
+        "formatted" : false,
+        "text" : [ {
+          "locale" : "en_GB",
+          "value" : "Unit F"
+        } ]
+      },
+      "type" : {
+        "pureId" : 161,
+        "uri" : "/dk/atira/pure/organisation/namevariants/webname",
+        "term" : {
+          "formatted" : false,
+          "text" : [ {
+            "locale" : "en_GB",
+            "value" : "Web name"
+          } ]
+        }
+      }
+    } ],
+    "parents" : [ {
+      "uuid" : "60a040e3-7bed-5f15-a959-fba32784b5ca",
+      "link" : {
+        "ref" : "content",
+        "href" : "https://pure.example.org/ws/api/524/organisational-units/60a040e3-7bed-5f15-a959-fba32784b5ca"
+      },
+      "externalId" : "901",
+      "externalIdSource" : "importedOrganisation",
+      "name" : {
+        "formatted" : false,
+        "text" : [ {
+          "locale" : "en_GB",
+          "value" : "901 - Division One"
+        } ]
+      },
+      "type" : {
+        "pureId" : 101992,
+        "uri" : "/dk/atira/pure/organisation/organisationtypes/organisation/division",
+        "term" : {
+          "formatted" : false,
+          "text" : [ {
+            "locale" : "en_GB",
+            "value" : "Division"
+          } ]
+        }
+      }
+    } ]
+  }, {
+    "externalId" : "9000008",
+    "name" : {
+      "formatted" : false,
+      "text" : [ {
+        "locale" : "en_GB",
+        "value" : "9000008 - Unit G"
+      } ]
+    },
+    "type" : {
+      "pureId" : 99694,
+      "uri" : "/dk/atira/pure/organisation/organisationtypes/organisation/area",
+      "term" : {
+        "formatted" : false,
+        "text" : [ {
+          "locale" : "en_GB",
+          "value" : "Area"
+        } ]
+      }
+    },
+    "visibility" : {
+      "key" : "FREE",
+      "value" : {
+        "formatted" : false,
+        "text" : [ {
+          "locale" : "en_GB",
+          "value" : "Public - No restriction"
+        } ]
+      }
+    },
+    "nameVariants" : [ {
+      "pureId" : 201143183,
+      "value" : {
+        "formatted" : false,
+        "text" : [ {
+          "locale" : "en_GB",
+          "value" : "Unit G"
+        } ]
+      },
+      "type" : {
+        "pureId" : 161,
+        "uri" : "/dk/atira/pure/organisation/namevariants/webname",
+        "term" : {
+          "formatted" : false,
+          "text" : [ {
+            "locale" : "en_GB",
+            "value" : "Web name"
+          } ]
+        }
+      }
+    } ],
+    "parents" : [ {
+      "uuid" : "f75de2f6-8dc4-540f-8b35-6ae2105aaecf",
+      "link" : {
+        "ref" : "content",
+        "href" : "https://pure.example.org/ws/api/524/organisational-units/f75de2f6-8dc4-540f-8b35-6ae2105aaecf"
+      },
+      "externalId" : "902",
+      "externalIdSource" : "importedOrganisation",
+      "name" : {
+        "formatted" : false,
+        "text" : [ {
+          "locale" : "en_GB",
+          "value" : "902 - Division Two"
+        } ]
+      },
+      "type" : {
+        "pureId" : 101992,
+        "uri" : "/dk/atira/pure/organisation/organisationtypes/organisation/division",
+        "term" : {
+          "formatted" : false,
+          "text" : [ {
+            "locale" : "en_GB",
+            "value" : "Division"
+          } ]
+        }
+      }
+    } ]
+  }, {
+    "externalId" : "9000009",
+    "name" : {
+      "formatted" : false,
+      "text" : [ {
+        "locale" : "en_GB",
+        "value" : "9000009 - Unit H"
+      } ]
+    },
+    "type" : {
+      "pureId" : 99694,
+      "uri" : "/dk/atira/pure/organisation/organisationtypes/organisation/area",
+      "term" : {
+        "formatted" : false,
+        "text" : [ {
+          "locale" : "en_GB",
+          "value" : "Area"
+        } ]
+      }
+    },
+    "visibility" : {
+      "key" : "FREE",
+      "value" : {
+        "formatted" : false,
+        "text" : [ {
+          "locale" : "en_GB",
+          "value" : "Public - No restriction"
+        } ]
+      }
+    },
+    "nameVariants" : [ {
+      "pureId" : 201143343,
+      "value" : {
+        "formatted" : false,
+        "text" : [ {
+          "locale" : "en_GB",
+          "value" : "Unit H"
+        } ]
+      },
+      "type" : {
+        "pureId" : 161,
+        "uri" : "/dk/atira/pure/organisation/namevariants/webname",
+        "term" : {
+          "formatted" : false,
+          "text" : [ {
+            "locale" : "en_GB",
+            "value" : "Web name"
+          } ]
+        }
+      }
+    } ],
+    "parents" : [ {
+      "uuid" : "583bb717-49e5-54bb-8f01-35195cffb6b0",
+      "link" : {
+        "ref" : "content",
+        "href" : "https://pure.example.org/ws/api/524/organisational-units/583bb717-49e5-54bb-8f01-35195cffb6b0"
+      },
+      "externalId" : "9000008",
+      "externalIdSource" : "importedOrganisation",
+      "name" : {
+        "formatted" : false,
+        "text" : [ {
+          "locale" : "en_GB",
+          "value" : "9000008 - Unit G"
+        } ]
+      },
+      "type" : {
+        "pureId" : 99694,
+        "uri" : "/dk/atira/pure/organisation/organisationtypes/organisation/area",
+        "term" : {
+          "formatted" : false,
+          "text" : [ {
+            "locale" : "en_GB",
+            "value" : "Area"
+          } ]
+        }
+      }
+    } ]
+  }, {
+    "externalId" : "9000010",
+    "name" : {
+      "formatted" : false,
+      "text" : [ {
+        "locale" : "en_GB",
+        "value" : "9000010 - Unit I"
+      } ]
+    },
+    "type" : {
+      "pureId" : 99694,
+      "uri" : "/dk/atira/pure/organisation/organisationtypes/organisation/area",
+      "term" : {
+        "formatted" : false,
+        "text" : [ {
+          "locale" : "en_GB",
+          "value" : "Area"
+        } ]
+      }
+    },
+    "visibility" : {
+      "key" : "FREE",
+      "value" : {
+        "formatted" : false,
+        "text" : [ {
+          "locale" : "en_GB",
+          "value" : "Public - No restriction"
+        } ]
+      }
+    },
+    "nameVariants" : [ {
+      "pureId" : 201143569,
+      "value" : {
+        "formatted" : false,
+        "text" : [ {
+          "locale" : "en_GB",
+          "value" : "Unit I"
+        } ]
+      },
+      "type" : {
+        "pureId" : 161,
+        "uri" : "/dk/atira/pure/organisation/namevariants/webname",
+        "term" : {
+          "formatted" : false,
+          "text" : [ {
+            "locale" : "en_GB",
+            "value" : "Web name"
+          } ]
+        }
+      }
+    } ],
+    "parents" : [ {
+      "uuid" : "583bb717-49e5-54bb-8f01-35195cffb6b0",
+      "link" : {
+        "ref" : "content",
+        "href" : "https://pure.example.org/ws/api/524/organisational-units/583bb717-49e5-54bb-8f01-35195cffb6b0"
+      },
+      "externalId" : "9000008",
+      "externalIdSource" : "importedOrganisation",
+      "name" : {
+        "formatted" : false,
+        "text" : [ {
+          "locale" : "en_GB",
+          "value" : "9000008 - Unit G"
+        } ]
+      },
+      "type" : {
+        "pureId" : 99694,
+        "uri" : "/dk/atira/pure/organisation/organisationtypes/organisation/area",
+        "term" : {
+          "formatted" : false,
+          "text" : [ {
+            "locale" : "en_GB",
+            "value" : "Area"
+          } ]
+        }
+      }
+    } ]
+  }, {
+    "externalId" : "9000011",
+    "name" : {
+      "formatted" : false,
+      "text" : [ {
+        "locale" : "en_GB",
+        "value" : "9000011 - Unit J"
+      } ]
+    },
+    "type" : {
+      "pureId" : 99694,
+      "uri" : "/dk/atira/pure/organisation/organisationtypes/organisation/area",
+      "term" : {
+        "formatted" : false,
+        "text" : [ {
+          "locale" : "en_GB",
+          "value" : "Area"
+        } ]
+      }
+    },
+    "visibility" : {
+      "key" : "FREE",
+      "value" : {
+        "formatted" : false,
+        "text" : [ {
+          "locale" : "en_GB",
+          "value" : "Public - No restriction"
+        } ]
+      }
+    },
+    "nameVariants" : [ {
+      "pureId" : 203919355,
+      "value" : {
+        "formatted" : false,
+        "text" : [ {
+          "locale" : "en_GB",
+          "value" : "Unit J"
+        } ]
+      },
+      "type" : {
+        "pureId" : 161,
+        "uri" : "/dk/atira/pure/organisation/namevariants/webname",
+        "term" : {
+          "formatted" : false,
+          "text" : [ {
+            "locale" : "en_GB",
+            "value" : "Web name"
+          } ]
+        }
+      }
+    } ],
+    "parents" : [ {
+      "uuid" : "f75de2f6-8dc4-540f-8b35-6ae2105aaecf",
+      "link" : {
+        "ref" : "content",
+        "href" : "https://pure.example.org/ws/api/524/organisational-units/f75de2f6-8dc4-540f-8b35-6ae2105aaecf"
+      },
+      "externalId" : "902",
+      "externalIdSource" : "importedOrganisation",
+      "name" : {
+        "formatted" : false,
+        "text" : [ {
+          "locale" : "en_GB",
+          "value" : "902 - Division Two"
+        } ]
+      },
+      "type" : {
+        "pureId" : 101992,
+        "uri" : "/dk/atira/pure/organisation/organisationtypes/organisation/division",
+        "term" : {
+          "formatted" : false,
+          "text" : [ {
+            "locale" : "en_GB",
+            "value" : "Division"
+          } ]
+        }
+      }
+    } ]
+  } ]
+}
