@@ -1,0 +1,45 @@
+overlay: 1.0.0
+info:
+  title: Pure API spec fixes
+  version: 1.0.0
+extends: https://api.elsevierpure.com/ws/api/524/swagger.json
+actions:
+  - description: The JSON key of the boolean carries an `is` prefix that xml.name does not describe. The old key is removed after the new one is added.
+    target: $.definitions[?(@.properties.primaryAssociation.type == 'boolean')].properties
+    update:
+      isPrimaryAssociation:
+        type: boolean
+  - target: $.definitions[?(@.properties.primaryAssociation.type == 'boolean')].properties.primaryAssociation
+    remove: true
+
+  - description: The spec gives the POST variant of each list operation the id of the GET one plus a numeric suffix, which the generator turns into `listPersons1`. Each one is named for what it does.
+    target: $.paths['/courses'].post
+    update:
+      operationId: queryCourses
+  - target: $.paths['/events'].post
+    update:
+      operationId: queryEvents
+  - target: $.paths['/impacts'].post
+    update:
+      operationId: queryImpacts
+  - target: $.paths['/organisational-units'].post
+    update:
+      operationId: queryOrganisationalUnits
+  - target: $.paths['/persons'].post
+    update:
+      operationId: queryPersons
+  - target: $.paths['/press-media'].post
+    update:
+      operationId: queryPressMedia
+  - target: $.paths['/prizes'].post
+    update:
+      operationId: queryPrizes
+  - target: $.paths['/student-theses'].post
+    update:
+      operationId: queryStudentTheses
+  - target: $.paths['/applications'].post
+    update:
+      operationId: queryApplications
+  - target: $.paths['/projects'].post
+    update:
+      operationId: queryProjects

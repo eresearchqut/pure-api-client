@@ -1,0 +1,394 @@
+{
+  "count": 1,
+  "pageInformation": {
+    "offset": 0,
+    "size": 10
+  },
+  "items": [
+    {
+      "pureId": 88317118,
+      "uuid": "b467a199-c9cc-56ce-99d1-84818a8a649a",
+      "managingOrganisationalUnit": {
+        "uuid": "80009528-b450-5901-ad5a-dd9742fae47d",
+        "link": {
+          "ref": "content",
+          "href": "https://pure.example.org/ws/api/519/organisational-units/80009528-b450-5901-ad5a-dd9742fae47d"
+        },
+        "externalId": "9000012",
+        "externalIdSource": "importedOrganisation",
+        "name": {
+          "formatted": false,
+          "text": [
+            {
+              "locale": "en_GB",
+              "value": "9000012 - Unit K"
+            }
+          ]
+        },
+        "type": {
+          "pureId": 99694,
+          "uri": "/dk/atira/pure/organisation/organisationtypes/organisation/area",
+          "term": {
+            "formatted": false,
+            "text": [
+              {
+                "locale": "en_GB",
+                "value": "Area"
+              }
+            ]
+          }
+        }
+      },
+      "collaborative": false,
+      "totalAppliedAmount": 0,
+      "expectedPeriod": {
+        "startDate": "2021-05-31T02:00:00.000+0000",
+        "endDate": "2023-05-31T02:00:00.000+0000"
+      },
+      "confidential": false,
+      "info": {
+        "createdBy": "20870065-23be-5d66-b6bb-7c6722e774b2",
+        "createdDate": "2021-05-31T05:58:02.695+0000",
+        "modifiedBy": "20870065-23be-5d66-b6bb-7c6722e774b2",
+        "modifiedDate": "2021-05-31T06:05:19.511+0000"
+      },
+      "title": {
+        "formatted": false,
+        "text": [
+          {
+            "locale": "en_GB",
+            "value": "EX - Application"
+          }
+        ]
+      },
+      "type": {
+        "pureId": 72442056,
+        "uri": "/dk/atira/pure/application/applicationtypes/application/other/other",
+        "term": {
+          "formatted": false,
+          "text": [
+            {
+              "locale": "en_GB",
+              "value": "Other"
+            }
+          ]
+        }
+      },
+      "shortTitle": {
+        "formatted": false,
+        "text": [
+          {
+            "locale": "en_GB",
+            "value": "EX - A"
+          }
+        ]
+      },
+      "visibility": {
+        "key": "FREE",
+        "value": {
+          "formatted": false,
+          "text": [
+            {
+              "locale": "en_GB",
+              "value": "Public - No restriction"
+            }
+          ]
+        }
+      },
+      "workflow": {
+        "workflowStep": "initial-scaffolding-step",
+        "value": {
+          "formatted": false,
+          "text": [
+            {
+              "locale": "en_GB",
+              "value": "Draft proposal"
+            }
+          ]
+        }
+      },
+      "applicants": [
+        {
+          "pureId": 88317121,
+          "person": {
+            "uuid": "ea94db71-745a-5477-9831-941f88b4c97b",
+            "link": {
+              "ref": "content",
+              "href": "https://pure.example.org/ws/api/519/persons/ea94db71-745a-5477-9831-941f88b4c97b"
+            },
+            "externalId": "20870065-23be-5d66-b6bb-7c6722e774b2",
+            "externalIdSource": "synchronisedUnifiedPerson",
+            "externallyManaged": true,
+            "name": {
+              "formatted": false,
+              "text": [
+                {
+                  "value": "Lead Researcher"
+                }
+              ]
+            }
+          },
+          "name": {
+            "firstName": "Robin",
+            "lastName": "Example"
+          },
+          "personRole": {
+            "pureId": 5258,
+            "uri": "/dk/atira/pure/application/roles/application/pi",
+            "term": {
+              "formatted": false,
+              "text": [
+                {
+                  "locale": "en_GB",
+                  "value": "Principal Investigator"
+                }
+              ]
+            }
+          },
+          "organisationalUnits": [
+            {
+              "uuid": "80009528-b450-5901-ad5a-dd9742fae47d",
+              "link": {
+                "ref": "content",
+                "href": "https://pure.example.org/ws/api/519/organisational-units/80009528-b450-5901-ad5a-dd9742fae47d"
+              },
+              "externalId": "9000012",
+              "externalIdSource": "importedOrganisation",
+              "name": {
+                "formatted": false,
+                "text": [
+                  {
+                    "locale": "en_GB",
+                    "value": "9000012 - Unit K"
+                  }
+                ]
+              },
+              "type": {
+                "pureId": 99694,
+                "uri": "/dk/atira/pure/organisation/organisationtypes/organisation/area",
+                "term": {
+                  "formatted": false,
+                  "text": [
+                    {
+                      "locale": "en_GB",
+                      "value": "Area"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "pureId": 88317123,
+          "person": {
+            "uuid": "9c4865ed-b98c-5e48-bc55-490e927075d2",
+            "link": {
+              "ref": "content",
+              "href": "https://pure.example.org/ws/api/519/persons/9c4865ed-b98c-5e48-bc55-490e927075d2"
+            },
+            "externalId": "5dbfb5e6-1c2b-53ec-b0e6-db1cc6c70329",
+            "externalIdSource": "synchronisedUnifiedPerson",
+            "externallyManaged": true,
+            "name": {
+              "formatted": false,
+              "text": [
+                {
+                  "value": "Supervising Researcher"
+                }
+              ]
+            }
+          },
+          "name": {
+            "firstName": "Casey",
+            "lastName": "Tester"
+          },
+          "personRole": {
+            "pureId": 5260,
+            "uri": "/dk/atira/pure/application/roles/application/coi",
+            "term": {
+              "formatted": false,
+              "text": [
+                {
+                  "locale": "en_GB",
+                  "value": "Co-Investigator"
+                }
+              ]
+            }
+          },
+          "organisationalUnits": [
+            {
+              "uuid": "80009528-b450-5901-ad5a-dd9742fae47d",
+              "link": {
+                "ref": "content",
+                "href": "https://pure.example.org/ws/api/519/organisational-units/80009528-b450-5901-ad5a-dd9742fae47d"
+              },
+              "externalId": "9000012",
+              "externalIdSource": "importedOrganisation",
+              "name": {
+                "formatted": false,
+                "text": [
+                  {
+                    "locale": "en_GB",
+                    "value": "9000012 - Unit K"
+                  }
+                ]
+              },
+              "type": {
+                "pureId": 99694,
+                "uri": "/dk/atira/pure/organisation/organisationtypes/organisation/area",
+                "term": {
+                  "formatted": false,
+                  "text": [
+                    {
+                      "locale": "en_GB",
+                      "value": "Area"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "pureId": 88317125,
+          "person": {
+            "uuid": "e8bfcd83-62e1-5788-84f5-60342ec7c235",
+            "link": {
+              "ref": "content",
+              "href": "https://pure.example.org/ws/api/519/persons/e8bfcd83-62e1-5788-84f5-60342ec7c235"
+            },
+            "externalId": "023f06f7-ed14-5071-82e9-11effc3665d7",
+            "externalIdSource": "synchronisedUnifiedPerson",
+            "externallyManaged": true,
+            "name": {
+              "formatted": false,
+              "text": [
+                {
+                  "value": "Collaborator A"
+                }
+              ]
+            }
+          },
+          "name": {
+            "firstName": "Alex",
+            "lastName": "Sample"
+          },
+          "personRole": {
+            "pureId": 5584814,
+            "uri": "/dk/atira/pure/application/roles/application/resteam",
+            "term": {
+              "formatted": false,
+              "text": [
+                {
+                  "locale": "en_GB",
+                  "value": "Research Team Member"
+                }
+              ]
+            }
+          },
+          "organisationalUnits": [
+            {
+              "uuid": "80009528-b450-5901-ad5a-dd9742fae47d",
+              "link": {
+                "ref": "content",
+                "href": "https://pure.example.org/ws/api/519/organisational-units/80009528-b450-5901-ad5a-dd9742fae47d"
+              },
+              "externalId": "9000012",
+              "externalIdSource": "importedOrganisation",
+              "name": {
+                "formatted": false,
+                "text": [
+                  {
+                    "locale": "en_GB",
+                    "value": "9000012 - Unit K"
+                  }
+                ]
+              },
+              "type": {
+                "pureId": 99694,
+                "uri": "/dk/atira/pure/organisation/organisationtypes/organisation/area",
+                "term": {
+                  "formatted": false,
+                  "text": [
+                    {
+                      "locale": "en_GB",
+                      "value": "Area"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "organisationalUnits": [
+        {
+          "uuid": "80009528-b450-5901-ad5a-dd9742fae47d",
+          "link": {
+            "ref": "content",
+            "href": "https://pure.example.org/ws/api/519/organisational-units/80009528-b450-5901-ad5a-dd9742fae47d"
+          },
+          "externalId": "9000012",
+          "externalIdSource": "importedOrganisation",
+          "name": {
+            "formatted": false,
+            "text": [
+              {
+                "locale": "en_GB",
+                "value": "9000012 - Unit K"
+              }
+            ]
+          },
+          "type": {
+            "pureId": 99694,
+            "uri": "/dk/atira/pure/organisation/organisationtypes/organisation/area",
+            "term": {
+              "formatted": false,
+              "text": [
+                {
+                  "locale": "en_GB",
+                  "value": "Area"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "fieldOfResearchAssociations": [
+        {
+          "splitPercentage": 0.25,
+          "pureId": 88317132,
+          "fieldOfResearch": {
+            "uri": "010503",
+            "term": {
+              "formatted": false,
+              "text": [
+                {
+                  "locale": "en_GB",
+                  "value": "Mathematical Aspects of Classical Mechanics, Quantum Mechanics and Quantum Information Theory"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "splitPercentage": 0.75,
+          "pureId": 88317133,
+          "fieldOfResearch": {
+            "uri": "040313",
+            "term": {
+              "formatted": false,
+              "text": [
+                {
+                  "locale": "en_GB",
+                  "value": "Tectonics"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

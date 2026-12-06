@@ -6,6 +6,11 @@ name: publish-prerelease
 # `main` through the `build` workflow.
 on:
   workflow_dispatch:
+    inputs:
+      spec_url:
+        description: Pure swagger.json URL to generate from (blank for the default)
+        required: false
+        default: ""
 
 concurrency:
   group: publish-prerelease-${{ github.ref }}
@@ -15,7 +20,7 @@ jobs:
   publish-prerelease:
     if: github.ref != 'refs/heads/main'
     runs-on:
-      - self-hosted
+      - ubuntu-latest
     permissions:
       contents: read
       packages: write
@@ -26,26 +31,31 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 24.x
-          cache: yarn
+          cache: npm
           registry-url: https://npm.pkg.github.com
           scope: "@eresearchqut"
           always-auth: true
-      - run: corepack enable
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
       - name: Install Dependencies
-        run: yarn install
+        run: npm ci
       - name: Build
-        run: yarn build
+        env:
+          PURE_SPEC_URL: ${{ inputs.spec_url }}
+        run: npm run build
       - name: Test
-        run: yarn test
+        run: npm test
       # The branch name reaches the script through the environment, not `${{ }}`,
       # because a branch name may legally contain `;` or `$`.
       - name: Publish
         env:
           BRANCH: ${{ github.ref_name }}
+          PURE_SPEC_URL: ${{ inputs.spec_url }}
         run: |
-          slug=$(echo "$BRANCH" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+|-+$//g' | cut -c1-40 | sed -E 's/-+$//')
-          base=$(jq -r .version package.json | sed -E 's/-.*//')
-          version="$base-$slug.$(date -u +%Y%m%d%H%M%S)"
+          read -r version tag <<< "$(node scripts/prereleaseVersion.js "$BRANCH")"
           npm version "$version" --no-git-tag-version
-          npm publish --tag "pre-$slug"
-          echo "Published @eresearchqut/pure-api-client@$version under pre-$slug" >> "$GITHUB_STEP_SUMMARY"
+          npm publish --tag "$tag"
+          echo "Published @eresearchqut/pure-api-client@$version under $tag" >> "$GITHUB_STEP_SUMMARY"
+          echo "Spec: ${PURE_SPEC_URL:-default}" >> "$GITHUB_STEP_SUMMARY"
