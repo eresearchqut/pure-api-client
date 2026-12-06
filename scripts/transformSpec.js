@@ -1,11 +1,11 @@
 const fs = require('fs');
 const path = require('path');
+const { openapiOverlay, parseFile } = require('openapi-format');
+
+const OVERLAY = path.join(__dirname, 'pure.overlay.yaml');
 
 // Pure serialises JSON with the names from its XML bindings, while the published spec lists the Java property names.
 // Generating from the spec as published makes FromJSON read keys that never exist in a response.
-// `primaryAssociation` is the one rename that xml.name does not describe: the JSON key carries an `is` prefix.
-const EXPLICIT = { primaryAssociation: 'isPrimaryAssociation' };
-
 function renameProperties(name, definition) {
   const properties = definition.properties;
   if (!properties) {
@@ -14,7 +14,7 @@ function renameProperties(name, definition) {
 
   const renames = {};
   for (const [key, schema] of Object.entries(properties)) {
-    const target = EXPLICIT[key] && schema.type === 'boolean' ? EXPLICIT[key] : schema.xml && schema.xml.name;
+    const target = schema.xml && schema.xml.name;
     if (target && target !== key) {
       renames[key] = target;
     }
@@ -33,25 +33,18 @@ function renameProperties(name, definition) {
   return Object.keys(renames).length;
 }
 
-// The spec gives the POST variant of a list operation the same operationId as the GET one plus a numeric suffix, which the generator turns into `listPersons1`.
-function renamePostOperations(spec) {
-  for (const methods of Object.values(spec.paths || {})) {
-    const operation = methods.post;
-    const match = operation && /^list(.+)_\d+$/.exec(operation.operationId || '');
-    if (match) {
-      operation.operationId = `query${match[1]}`;
-    }
+async function transformSpec(spec) {
+  const overlaySet = await parseFile(OVERLAY);
+  const { data, resultData } = await openapiOverlay(JSON.parse(JSON.stringify(spec)), { overlaySet });
+  if (resultData.unusedActions.length > 0) {
+    const targets = resultData.unusedActions.map((action) => action.target).join('\n  ');
+    throw new Error(`Overlay actions matched nothing in the spec:\n  ${targets}`);
   }
-}
-
-function transformSpec(spec) {
-  const result = JSON.parse(JSON.stringify(spec));
-  renamePostOperations(result);
   let count = 0;
-  for (const [name, definition] of Object.entries(result.definitions || {})) {
+  for (const [name, definition] of Object.entries(data.definitions || {})) {
     count += renameProperties(name, definition);
   }
-  return { spec: result, count };
+  return { spec: data, count };
 }
 
 const DEFAULT_SPEC_URL = 'https://api.elsevierpure.com/ws/api/524/swagger.json';
@@ -64,11 +57,11 @@ async function main() {
   }
   const output = path.join(__dirname, '..', 'generated');
   const original = await response.json();
-  const { spec, count } = transformSpec(JSON.parse(JSON.stringify(original)));
+  const { spec, count } = await transformSpec(original);
   fs.mkdirSync(output, { recursive: true });
   fs.writeFileSync(path.join(output, 'spec.json'), JSON.stringify(original, null, 2));
   fs.writeFileSync(path.join(output, 'spec.transformed.json'), JSON.stringify(spec, null, 2));
-  console.log(`Downloaded ${url} and renamed ${count} properties to their JSON names`);
+  console.log(`Downloaded ${url} and applied the overlay and renamed ${count} properties to their JSON names`);
 }
 
 if (require.main === module) {

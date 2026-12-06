@@ -63,9 +63,49 @@ for await (const person of paginate((offset, size) => persons.listPersons({ offs
 
 ## Development
 
+### How the client is built
+
+```mermaid
+flowchart TD
+    url[/"Pure spec<br/>/ws/api/524/swagger.json"/]:::input
+    overlayFile[/"Spec fixes<br/>scripts/pure.overlay.yaml"/]:::input
+    src[/"Client wrapper<br/>src/"/]:::input
+
+    download["Download the spec<br/><small>scripts/transformSpec.js</small>"]:::step
+    fix["Fix the spec: overlay, then rename properties to their xml.name<br/><small>scripts/transformSpec.js</small>"]:::step
+    generate["Generate TypeScript<br/><small>generateFromSchema.js</small>"]:::step
+    compile["Compile<br/><small>tsc</small>"]:::step
+    pack["Package<br/><small>npm publish</small>"]:::step
+
+    spec[("Original spec<br/>generated/spec.json")]:::output
+    transformed[("Fixed spec<br/>generated/spec.transformed.json")]:::output
+    code[("Generated client<br/>generated/typescript-fetch/")]:::output
+    dist[("Compiled JavaScript<br/>dist/")]:::output
+    published[("npm package<br/>dist/, both specs and the overlay")]:::output
+
+    url --> download --> spec --> fix
+    overlayFile --> fix
+    fix --> transformed --> generate --> code --> compile
+    src --> compile
+    compile --> dist --> pack --> published
+
+    classDef input fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef step fill:#f3f4f6,stroke:#6b7280,color:#111827
+    classDef output fill:#dcfce7,stroke:#16a34a,color:#14532d
+```
+
+Blue shapes are inputs, grey boxes are steps, with the script that runs them, and green cylinders are files the build writes.
+
 The spec is not committed. The build downloads the Swagger 2.0 document for the versioned Pure web service, which is the API version used by the Data Management Planner (`/ws/api/524`), from `https://api.elsevierpure.com/ws/api/524/swagger.json`, so building needs network access. Set `PURE_SPEC_URL` to use another source, such as `<PURE_URL>/ws/api/524/swagger.json` on your own instance. In GitHub Actions, the `build` workflow reads the `PURE_SPEC_URL` repository variable, and the manual `publish-prerelease` workflow takes a `spec_url` input; both fall back to the default when blank. An instance only serves the modules it has enabled (QUT's lists 27 paths, Elsevier's public copy 167), so the generated API classes depend on the source. The newer unversioned API at `/ws/api/openapi.yaml` is a different, larger API and is not used here.
 
-Generation first runs `scripts/transformSpec.js`, which downloads the spec and writes `generated/spec.transformed.json` (git-ignored), and the client is generated from that. The transform does one thing. Pure serialises JSON with the names from its XML bindings, while the spec lists the Java property names, so the generated `FromJSON` functions would silently drop fields such as `organisationalUnit`, `ids`, `type` and `fieldOfResearch`. The script renames each property to its `xml.name`, plus the boolean `primaryAssociation` to `isPrimaryAssociation`, which `xml.name` does not describe. It fails if a rename would collide with another property. It currently renames 92 properties, so property names match the real JSON rather than the published spec.
+Generation first runs `scripts/transformSpec.js`, which downloads the spec and writes `generated/spec.transformed.json` (git-ignored), and the client is generated from that. The published package includes both specs and the overlay, so you can see exactly which spec a release was generated from.
+
+Fixed, known changes are [OpenAPI Overlay](https://spec.openapis.org/overlay/v1.0.0.html) actions in `scripts/pure.overlay.yaml`, applied with `openapi-format`. The build fails if an action matches nothing in the downloaded spec, so a fix cannot silently stop applying after Pure changes its spec. The overlay:
+
+- renames the boolean `primaryAssociation` to `isPrimaryAssociation`, because the JSON key carries an `is` prefix that `xml.name` does not describe
+- names the POST variant of each list operation `query<X>`, such as `queryPersons`, where the spec gives it the id of the GET operation plus a numeric suffix
+
+One fix stays in code, because an overlay cannot express it. Pure serialises JSON with the names from its XML bindings, while the spec lists the Java property names, so the generated `FromJSON` functions would silently drop fields such as `organisationalUnit`, `ids`, `type` and `fieldOfResearch`. The script renames each property to its `xml.name`, and fails if a rename would collide with another property. It currently renames 87 properties, so property names match the real JSON rather than the published spec.
 
 Other quirks of the unmodified spec remain:
 
