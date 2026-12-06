@@ -85,6 +85,11 @@ export function createPureClient(options: PureClientOptions): PureClient {
     requestHeaders.Accept = 'application/json';
   }
   if (username && password) {
+    for (const name of Object.keys(requestHeaders)) {
+      if (name.toLowerCase() === 'authorization') {
+        delete requestHeaders[name];
+      }
+    }
     requestHeaders.Authorization = `Basic ${Buffer.from(`${username}:${password}`, 'utf8').toString('base64')}`;
   }
 

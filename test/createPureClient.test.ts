@@ -36,6 +36,12 @@ describe('createPureClient', () => {
     expect(half.configuration.headers).toEqual({ Accept: 'application/json' });
   });
 
+  test('basic auth replaces a caller supplied authorization header in any casing', () => {
+    const { configuration } = createPureClient({ url: origin, username: 'user', password: 'secret', headers: { authorization: 'Bearer old' } });
+
+    expect(configuration.headers).toEqual({ Accept: 'application/json', Authorization: `Basic ${Buffer.from('user:secret').toString('base64')}` });
+  });
+
   test('a caller supplied Accept replaces the default regardless of case', () => {
     const { configuration } = createPureClient({ url: origin, headers: { accept: 'application/xml' } });
 
