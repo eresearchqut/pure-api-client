@@ -101,6 +101,27 @@ describe('createPureClient', () => {
     expect(error.method).toBe('POST');
   });
 
+  test('a serialisation failure does not expose the api key in the error url', async () => {
+    const { organisationalUnits } = createPureClient({ url: 'http://127.0.0.1:59999', apiKey: API_KEY });
+
+    const error = await organisationalUnits.queryOrganisationalUnits({ body: { size: BigInt(1) as unknown as number } }).catch((e) => e);
+
+    expect(error).toBeInstanceOf(PureApiError);
+    expect(error.url).toContain('/organisational-units');
+    expect(error.url).not.toContain('apiKey');
+    expect(error.url).not.toContain(API_KEY);
+  });
+
+  test('a caller supplied content-type in another casing is replaced, not duplicated', async () => {
+    await wiremock.register(
+      { method: 'POST', endpoint: `${API_PATH}/organisational-units`, headers: { 'Content-Type': 'application/json' } },
+      { status: 200, body: { count: 0, items: [] } },
+    );
+    const { organisationalUnits } = createPureClient({ url: origin, headers: { 'content-type': 'application/json' } });
+
+    await organisationalUnits.queryOrganisationalUnits({ body: { size: 1 } });
+  });
+
   test('requires a url', () => {
     expect(() => createPureClient({ url: '' })).toThrow('url');
   });

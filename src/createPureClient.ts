@@ -33,15 +33,14 @@ const specQuirksMiddleware: Middleware = {
       if (body === null || typeof body !== 'object' || Object.getPrototypeOf(body) !== Object.prototype) {
         return { url: cleanUrl, init };
       }
-      return {
-        url: cleanUrl,
-        init: { ...init, body: JSON.stringify(body), headers: { ...(init.headers as Record<string, string>), 'Content-Type': 'application/json' } },
-      };
+      const headers = new Headers(init.headers);
+      headers.set('Content-Type', 'application/json');
+      return { url: cleanUrl, init: { ...init, body: JSON.stringify(body), headers } };
     } catch (error) {
       throw new PureApiError({
         message: (error as Error)?.message ?? 'The request could not be prepared',
         method: init.method ?? 'GET',
-        url,
+        url: withoutApiKeyQuery(url),
         cause: error,
       });
     }
