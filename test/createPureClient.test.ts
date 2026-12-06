@@ -1,7 +1,6 @@
 import { createPureClient, PureApiError } from '../src';
-import { API_KEY, API_PATH, wiremock } from './Config';
+import { API_KEY, API_PATH, origin, wiremock } from './Config';
 
-const origin = `http://${global.__TESTCONTAINERS_PURE_IP__}:${global.__TESTCONTAINERS_PURE_PORT_8080__}`;
 const emptyPage = { count: 0, pageInformation: { offset: 0, size: 1 }, items: [] };
 
 describe('createPureClient', () => {

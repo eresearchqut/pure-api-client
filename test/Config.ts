@@ -1,3 +1,4 @@
+import { inject } from 'vitest';
 import { EndpointFeature, WireMock } from 'wiremock-captain';
 import { FetchAPI } from '../generated/typescript-fetch';
 import { createPureClient } from '../src';
@@ -6,7 +7,8 @@ export const API_VERSION = '524';
 export const API_KEY = 'test-api-key';
 export const API_PATH = `/ws/api/${API_VERSION}`;
 
-const origin = `http://${global.__TESTCONTAINERS_PURE_IP__}:${global.__TESTCONTAINERS_PURE_PORT_8080__}`;
+const { host, port } = inject('wiremock');
+export const origin = `http://${host}:${port}`;
 
 export const wiremock = new WireMock(origin, { requestEndpointFeature: EndpointFeature.UrlPath });
 

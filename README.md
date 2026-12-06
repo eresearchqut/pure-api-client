@@ -118,7 +118,7 @@ Generation runs the `@openapitools/openapi-generator-cli` npm package, so it nee
 
 `test/Contract.test.ts` deserialises responses recorded from Pure 524 (`test/fixtures`) and asserts that the fields the Data Management Planner reads survive, so it fails if the transform stops matching the real JSON.
 
-Tests run against a WireMock container started by `jest-testcontainers`. Each test registers its own stubs with [wiremock-captain](https://github.com/wbd-open-source/wiremock-captain), and `test/setup.ts` fails any test that sends a request no stub matched.
+Tests run against a WireMock container started by `testcontainers` in `test/globalSetup.ts`. Each test registers its own stubs with [wiremock-captain](https://github.com/wbd-open-source/wiremock-captain), and `test/setup.ts` fails any test that sends a request no stub matched.
 
 ```
 npm run build
