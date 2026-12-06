@@ -96,7 +96,7 @@ flowchart TD
 
 Blue shapes are inputs, grey boxes are steps, with the script that runs them, and green cylinders are files the build writes.
 
-The spec is not committed. The build downloads the Swagger 2.0 document for the versioned Pure web service, which is the API version used by the Data Management Planner (`/ws/api/524`), from `https://api.elsevierpure.com/ws/api/524/swagger.json`, so building needs network access. Set `PURE_SPEC_URL` to use another source, such as `<PURE_URL>/ws/api/524/swagger.json` on your own instance. In GitHub Actions, the `build` workflow reads the `PURE_SPEC_URL` repository variable, and the manual `publish-prerelease` workflow takes a `spec_url` input; both fall back to the default when blank. An instance only serves the modules it has enabled (QUT's lists 27 paths, Elsevier's public copy 167), so the generated API classes depend on the source. The newer unversioned API at `/ws/api/openapi.yaml` is a different, larger API and is not used here.
+The spec is not committed. The build downloads the Swagger 2.0 document for the versioned Pure web service, which is version 524 (`/ws/api/524`), from `https://api.elsevierpure.com/ws/api/524/swagger.json`, so building needs network access. Set `PURE_SPEC_URL` to use another source, such as `<PURE_URL>/ws/api/524/swagger.json` on your own instance. In GitHub Actions, the `build` workflow reads the `PURE_SPEC_URL` repository variable, and the manual `publish-prerelease` workflow takes a `spec_url` input; both fall back to the default when blank. An instance only serves the modules it has enabled (the number of paths varies between instances and Elsevier's public copy), so the generated API classes depend on the source. The newer unversioned API at `/ws/api/openapi.yaml` is a different, larger API and is not used here.
 
 Generation first runs `scripts/transformSpec.js`, which downloads the spec and writes `generated/spec.transformed.json` (git-ignored), and the client is generated from that. The published package includes both specs and the overlay, so you can see exactly which spec a release was generated from.
 
@@ -116,7 +116,7 @@ Pure answers in XML unless the request asks for JSON, and the generated operatio
 
 Generation runs the `@openapitools/openapi-generator-cli` npm package, so it needs Java 21 or later on the machine. The generator version is pinned in `openapitools.json`. The generator runs with `--skip-operation-example`. Pure's schemas are recursive, so building the example responses for the generated docs expands without limit and fails with a Jackson `TextBuffer overrun`. The examples only appear in the generated docs, which are not published, and skipping them also removes the need for a large Java heap.
 
-`test/Contract.test.ts` deserialises responses recorded from Pure 524 (`test/fixtures`) and asserts that the fields the Data Management Planner reads survive, so it fails if the transform stops matching the real JSON.
+`test/Contract.test.ts` deserialises responses recorded from Pure 524 (`test/fixtures`) and asserts that the fields the client relies on survive, so it fails if the transform stops matching the real JSON.
 
 Tests run against a WireMock container started by `testcontainers` in `test/globalSetup.ts`. Each test registers its own stubs with [wiremock-captain](https://github.com/wbd-open-source/wiremock-captain), and `test/setup.ts` fails any test that sends a request no stub matched.
 
